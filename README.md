@@ -1,5 +1,3 @@
-# scientific-calculator
-A scientific calculator built with python
 # Scientific Calculator
 
 A simple Python calculator project built to practice Python fundamentals, modular programming, error handling, and automated testing.
