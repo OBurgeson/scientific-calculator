@@ -52,6 +52,7 @@ python -m pytest
 
 ## Future Improvements
 
-- Build a command-line interface
+- Optimize command line interface
+- Do multiple calculations without needing to call the calculator repeatedly
 - Add more advanced mathematical operations
 - Improve input validation
