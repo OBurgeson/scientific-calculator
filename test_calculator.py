@@ -21,3 +21,17 @@ def test_divide():
 def test_divide_by_zero():
     with pytest.raises(ZeroDivisionError):
         calculator.divide(5,0)
+
+def test_modulo():
+    assert calculator.modulo(10,3) == 1
+    assert calculator.modulo(15,4 ) == 3
+    assert calculator.modulo(20,5) == 0
+
+def test_modulo_by_zero():
+    with pytest.raises(ZeroDivisionError):
+        calculator.modulo(10,0)
+
+def test_power():
+    assert calculator.power (2,3) == 8
+    assert calculator.power (5,2) == 25
+    assert calculator.power (10,0)  == 1

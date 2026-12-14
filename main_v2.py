@@ -1,4 +1,5 @@
 import calculator
+import operator
 
 #Functions used in CLI
 def get_number(prompt):
@@ -20,6 +21,12 @@ def get_operation (prompt):
     "*": "*",
     "divide": "/",
     "/": "/",
+    "**": "**",
+    "^": "**",
+    "power": "**",
+    "modulo": "%",
+    "remainder": "%",
+    "%": "%"
    }
     while True:
         operation  = input(prompt).lower()
@@ -38,7 +45,9 @@ operations ={
         "-": calculator.subtract,
         "*": calculator.multiply,
         "/": calculator.divide,
-    }
+        "%": calculator.modulo,
+        "**":calculator.power
+ }
 
 while True:
     operation = get_operation("Operation: ")
