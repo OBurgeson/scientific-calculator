@@ -1,5 +1,4 @@
 import calculator
-import operator
 
 #Functions used in CLI
 def get_number(prompt):
@@ -26,10 +25,13 @@ def get_operation (prompt):
     "power": "**",
     "modulo": "%",
     "remainder": "%",
-    "%": "%"
+    "%": "%",
+    "Square Root":"sqrt",
+    "sqrt": "sqrt"
+
    }
     while True:
-        operation  = input(prompt).lower()
+        operation  = input(prompt).strip().lower()
         if operation in valid_operations:
              return valid_operations[operation]
         print("Invalid input. Please input valid operation")
@@ -46,19 +48,26 @@ operations ={
         "*": calculator.multiply,
         "/": calculator.divide,
         "%": calculator.modulo,
-        "**":calculator.power
+        "**":calculator.power,
+        "sqrt": calculator.square_root
  }
 
 while True:
     operation = get_operation("Operation: ")
     a = get_number("Enter first number: ")
-    b = get_number("Enter second number: ")
-
-    try:
-        result = operations[operation](a,b)
-        print(result)
-    except ZeroDivisionError:
-        print("Cannot divde by zero")
+    if operation == "sqrt":
+        try:
+            result = calculator.square_root(a)
+            print(result)
+        except ValueError:
+            print ("Cannot calculate Imaginary roots, please enter a non-negative number.")
+    else:
+        b = get_number("Enter second number: ")
+        try:
+            result = operations[operation](a,b)
+            print(result)
+        except ZeroDivisionError:
+            print("Cannot divde by zero")
     if should_quit("q to quit or other input to continue: "):
         break
 

@@ -19,3 +19,8 @@ def modulo(a,b):
 
 def power(a,b):
     return a**b    
+
+def square_root(a):
+    if a < 0:
+        raise ValueError("Cannot calculate the square root of a negative number")
+    return a**0.5
