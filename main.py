@@ -1,5 +1,6 @@
 import calculator
 
+#Functions used in CLI
 def get_number(prompt):
     while True:
         try:
@@ -9,7 +10,7 @@ def get_number(prompt):
 
 
 def get_operation (prompt):
-   
+   # make sure valid operations are listed in lowercase.
     valid_operations = { 
     "add": "+",
     "+": "+",
@@ -19,36 +20,56 @@ def get_operation (prompt):
     "*": "*",
     "divide": "/",
     "/": "/",
+    "**": "**",
+    "^": "**",
+    "power": "**",
+    "modulo": "%",
+    "remainder": "%",
+    "%": "%",
+    "square root":"sqrt",
+    "sqrt": "sqrt"
+
    }
     while True:
-        operation  = input(prompt).lower()
+        operation  = input(prompt).strip().lower()
         if operation in valid_operations:
              return valid_operations[operation]
         print("Invalid input. Please input valid operation")
-    
 
-# Deetermines Inputs and their validity
+def should_quit(prompt):
+    stop = input(prompt).lower()
+    return stop == "q"
 
+# Calculator CLI
 
-      
-operation = get_operation("Operation: ")
-a = get_number("Enter first number: ")
-b = get_number("Enter second number: ")
+operations ={
+        "+": calculator.add,
+        "-": calculator.subtract,
+        "*": calculator.multiply,
+        "/": calculator.divide,
+        "%": calculator.modulo,
+        "**":calculator.power,
+        "sqrt": calculator.square_root
+ }
 
-
-
-
-
-if(operation == "+"):
-    print(calculator.add(a,b))
-elif (operation == "-"):
-    print(calculator.subtract(a,b))
-elif (operation == "/"):
-    try:
-        print(calculator.divide(a,b))
-    except ZeroDivisionError:
-        print("Cannot divide by zero")
-elif (operation == "*"):
-    print(calculator.multiply(a,b))
-else:
-    print("Operation Error") 
+def main():
+    while True:
+        operation = get_operation("Operation: ")
+        a = get_number("Enter first number: ")
+        if operation == "sqrt":
+            try:
+                result = calculator.square_root(a)
+                print(result)
+            except ValueError:
+                print ("Cannot calculate Imaginary roots, please enter a non-negative number.")
+        else:
+            b = get_number("Enter second number: ")
+            try:
+                result = operations[operation](a,b)
+                print(result)
+            except ZeroDivisionError:
+                print("Cannot divde by zero")
+        if should_quit("q to quit or other input to continue: "):
+            break
+if __name__ == "__main__":
+    main()

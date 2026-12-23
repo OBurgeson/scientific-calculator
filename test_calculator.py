@@ -1,5 +1,6 @@
 import pytest
 import calculator
+import main
 
 @pytest.mark.parametrize("a,b,expected", [
     (2,3,5),
@@ -26,12 +27,31 @@ def test_modulo():
     assert calculator.modulo(10,3) == 1
     assert calculator.modulo(15,4 ) == 3
     assert calculator.modulo(20,5) == 0
-
-def test_modulo_by_zero():
     with pytest.raises(ZeroDivisionError):
-        calculator.modulo(10,0)
+        calculator.modulo(10,0) == 1
 
 def test_power():
     assert calculator.power (2,3) == 8
     assert calculator.power (5,2) == 25
     assert calculator.power (10,0)  == 1
+
+def test_square_root_negative():
+    with pytest.raises(ValueError):
+        calculator.square_root(-9)
+
+def test_square_root():
+    assert calculator.square_root(100) == 10
+    assert calculator.square_root(0) == 0
+    assert calculator.square_root(2) == pytest.approx(1.4142, abs = 0.00002)
+
+def test_cli_square_root(monkeypatch,capsys):
+    inputs =iter(["sqrt", "25", "q"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda prompt:next(inputs)
+    )
+    main.main()
+    captured = capsys.readouterr()
+
+    assert "5.0" in captured.out
