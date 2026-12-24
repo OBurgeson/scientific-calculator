@@ -1,25 +1,27 @@
 # Scientific Calculator
 
-A command-line scientific calculator built with Python. This project focuses on developing Python fundamentals through modular programming, input validation, exception handling, and automated testing.
+**Version 1.0 — Complete**
+
+A command-line scientific calculator developed in Python. This project demonstrates modular programming, input validation, exception handling, and automated testing.
 
 ## Features
 
-- Addition
-- Subtraction
-- Multiplication
-- Division with division-by-zero handling
-- Modulo (remainder)
-- Exponentiation
-- Square roots with negative-input handling
-- Continuous calculations within a single session
-- Input validation for numbers and operations
+- **Addition** — Adds two numbers.
+- **Subtraction** — Subtracts one number from another.
+- **Multiplication** — Multiplies two numbers.
+- **Division** — Divides two numbers with division-by-zero handling.
+- **Modulo** — Calculates the remainder of division.
+- **Exponentiation** — Raises a number to a specified power.
+- **Square Root** — Calculates square roots and handles negative inputs.
+- **Continuous Operation** — Performs multiple calculations within one session.
+- **Input Validation** — Handles invalid numerical and operation inputs.
 
 ## Project Structure
 
 ```text
 scientific-calculator/
 │
-├── calculator.py       # Mathematical operation functions
+├── calculator.py       # Mathematical operations
 ├── main.py             # Command-line interface
 ├── test_calculator.py  # Automated test suite
 └── README.md
@@ -32,7 +34,7 @@ scientific-calculator/
 
 ## Installation
 
-Install pytest using pip:
+Install pytest:
 
 ```bash
 python -m pip install pytest
@@ -40,13 +42,13 @@ python -m pip install pytest
 
 ## Running the Calculator
 
-Run the following command from the project directory:
+From the project directory, execute:
 
 ```bash
 python main.py
 ```
 
-Select an operation using either its name or symbol.
+### Supported Operations
 
 | Operation | Accepted Inputs |
 |---|---|
@@ -58,44 +60,76 @@ Select an operation using either its name or symbol.
 | Exponentiation | `power`, `**`, `^` |
 | Square Root | `square root`, `sqrt` |
 
-Enter the required number or numbers when prompted. Square root requires one input, while all other operations require two.
+The calculator prompts for the required numerical inputs and displays the result.
 
 After each calculation, enter `q` to quit or another input to continue.
 
-## Running the Tests
+## Automated Testing
 
-Run the automated test suite using:
+This project uses pytest for automated testing.
+
+Run the complete test suite:
 
 ```bash
 python -m pytest
 ```
 
-The test suite currently covers:
+### Testing Coverage
 
-- Basic mathematical operations
-- Division-by-zero handling
-- Modulo-by-zero handling
-- Exponentiation
-- Square-root calculations
-- Negative square-root input validation
-- Command-line interaction for square roots
+The test suite includes:
 
-CLI testing uses pytest's `monkeypatch` and `capsys` fixtures to simulate user input and capture program output.
+- Mathematical accuracy across all operations
+- Positive and negative numerical inputs
+- Division-by-zero exceptions
+- Modulo-by-zero exceptions
+- Negative square-root handling
+- Floating-point approximation testing
+- Invalid operation handling
+- Invalid numerical input handling
+- Command-line interaction testing
 
-## What I Learned
+### Testing Techniques
 
-- Writing and organizing Python functions
-- Separating functionality into independent modules
-- Using dictionaries to map operations to functions
-- Implementing input validation with loops and exceptions
-- Handling errors using `try` and `except`
-- Writing parameterized tests with pytest
-- Testing command-line applications using `monkeypatch` and `capsys`
-- Using Git and GitHub for version control
+- **Parameterized Testing:** Uses `pytest.mark.parametrize` to test multiple input combinations.
+- **Exception Testing:** Uses `pytest.raises` to verify expected errors.
+- **Input Simulation:** Uses pytest's `monkeypatch` fixture to simulate user input.
+- **Output Capture:** Uses pytest's `capsys` fixture to inspect command-line output.
 
-## Future Improvements
+## Technical Concepts Demonstrated
 
-- Expand automated CLI testing across all operations
-- Improve input validation and error handling
-- Add more advanced mathematical operations
-- Continue refining the command-line interface
+- Modular programming and separation of concerns
+- Python functions and dictionaries
+- Function references and operation mapping
+- Loops and conditional logic
+- Exception handling with `try` and `except`
+- Input validation
+- Automated testing with pytest
+- CLI testing and test fixtures
+- Git and GitHub version control
+
+## Development Roadmap
+
+### Version 1.0 — Complete
+
+- [x] Implement core mathematical operations
+- [x] Implement command-line interface
+- [x] Add continuous calculation functionality
+- [x] Implement input validation
+- [x] Implement exception handling
+- [x] Develop automated mathematical tests
+- [x] Develop automated CLI tests
+- [x] Debug and finalize Version 1.0
+
+### Future Development
+
+Potential improvements for future versions:
+
+- Expand mathematical functionality
+- Improve code organization and maintainability
+- Expand edge-case testing
+- Explore more advanced Python concepts
+- Improve the command-line experience
+
+---
+
+**Project Status:** Version 1.0 Complete
