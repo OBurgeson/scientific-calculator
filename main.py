@@ -37,7 +37,7 @@ def get_operation (prompt):
         print("Invalid input. Please input valid operation")
 
 def should_quit(prompt):
-    stop = input(prompt).lower()
+    stop = input(prompt).lower().strip(' ')
     return stop == "q"
 
 # Calculator CLI
@@ -68,7 +68,7 @@ def main():
                 result = operations[operation](a,b)
                 print(result)
             except ZeroDivisionError:
-                print("Cannot divde by zero")
+                print("Cannot divide by zero")
         if should_quit("q to quit or other input to continue: "):
             break
 if __name__ == "__main__":
