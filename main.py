@@ -37,7 +37,7 @@ def get_operation (prompt):
         print("Invalid input. Please input valid operation")
 
 def should_quit(prompt):
-    stop = input(prompt).lower().strip(' ')
+    stop = input(prompt).lower().strip()
     return stop == "q"
 
 # Calculator CLI
@@ -58,7 +58,7 @@ def main():
         a = get_number("Enter first number: ")
         if operation == "sqrt":
             try:
-                result = calculator.square_root(a)
+                result = operations['sqrt'](a)
                 print(result)
             except ValueError:
                 print ("Cannot calculate Imaginary roots, please enter a non-negative number.")

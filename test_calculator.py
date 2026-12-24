@@ -32,7 +32,7 @@ def test_modulo():
 
 def test_modulo_by_zero():
     with pytest.raises(ZeroDivisionError):
-        calculator.modulo(10,0) == 1
+        calculator.modulo(10,0)
 
 def test_power():
     assert calculator.power (2,3) == 8
@@ -93,7 +93,7 @@ def test_cli_division_by_zero(monkeypatch,capsys):
 
     monkeypatch.setattr(
         "builtins.input",
-        lambda promp:next(inputs)
+        lambda prompt:next(inputs)
     )
     main.main()
     captured = capsys.readouterr()
